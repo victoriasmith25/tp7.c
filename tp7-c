@@ -1,0 +1,61 @@
+//https://github.com/victoriasmith25/tp7.c.git
+#include <stdio.h>
+#define TAM 5
+
+int main()
+{
+    int codigos[TAM];
+    float precios[TAM];
+    
+    printf("Ingrese 5 productos, se solicita código y precio\n");
+    printf("El código debe estar entre 1 y 999999999\n");
+    
+    
+    for(int i=0; i<TAM; i++){
+         printf("Ingrese un código de barras: \n");
+        scanf("%d", &codigos[i]);
+        if(codigos[i]<0 || codigos[i]>999999999){
+        do{
+            printf("El código se encuentra fuera de rango, ingrese otro valor:\n");
+            scanf("%d", &codigos[i]);
+        }while(codigos[i]<0 || codigos[i]>999999999);
+    }
+        
+            do{
+            printf("Ingrese el precio: \n");
+            scanf("%f", &precios[i]);
+            if(precios[i]<0){
+                printf("El precio ingresado no debe ser negativo\n");
+            }
+            }while(precios[i]<0);
+        
+    }
+    printf("Códigos\tPrecios\n");
+    for (int i=0; i<TAM; i++){
+    printf("%d\t%.2f\n", codigos[i],precios[i]);
+    }
+    
+    float mayorp=precios[0];
+    int mayorc=codigos[0];
+    for (int i=1; i<TAM; i++){
+        if (precios[i] > mayorp) {
+        mayorp = precios[i];
+        mayorc = codigos[i];
+    }
+    }
+    printf("Mayor precio y su código: %.2f\t%d\n", mayorp, mayorc);
+    
+    float menorp=precios[0];
+    int menorc=codigos[0];
+
+for (int i = 1; i < TAM; i++) {
+    if (precios[i] < menorp) {
+        menorp = precios[i];
+        menorc = codigos[i];
+    }
+}
+
+printf("Menor precio y su código: %.2f\t%d\n", menorp, menorc);
+
+    return 0;
+}
